@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contact Anandhi K</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="w"><nav aria-label="Main"><strong>Anandhi K</strong><a href="index.html">About</a><a href="courses.html">Courses</a><a href="blog.html">Blog</a><a href="contact.html" aria-current="page">Contact</a></nav><div class="top"><h1>Contact</h1><p>Write your enquiry here, copy it, then paste it into a LinkedIn message to me.</p></div><div class="grid"><form id="f">
+<label>Your name<input id="nm" required autocomplete="name"></label>
+<label>Topic<select id="tp"><option>General enquiry</option><option>Playwright with TypeScript</option><option>API testing and mocking</option><option>Selenium with Java</option><option>Cypress and CI/CD</option><option>Robot Framework</option><option>Mobile automation with Appium 2.0</option><option>Consulting</option></select></label>
+<label>Message<textarea id="msg" rows="6" required></textarea></label>
+<button class="btn pri" type="submit">Copy message</button><p id="st" role="status"></p>
+<textarea id="out" rows="8" readonly hidden aria-label="Your message"></textarea></form>
+<div><h2>Find me</h2><p><a href="https://www.linkedin.com/in/anandhik" target="_blank" rel="noopener">LinkedIn: in/anandhik</a></p><p><a href="https://anandhik.medium.com/" target="_blank" rel="noopener">Medium: anandhik</a></p><p><a href="https://github.com/A2ZTestAutomation" target="_blank" rel="noopener">GitHub: A2ZTestAutomation</a></p><p class="mute">Chennai, India</p></div></div><div style="height:40px"></div></div>
+<script>
+const m=location.hash.match(/^#c(\d+)$/),tp=document.getElementById('tp');if(m&&tp.options[+m[1]+1])tp.selectedIndex=+m[1]+1;
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();
+const v=i=>document.getElementById(i).value,o=document.getElementById('out'),s=document.getElementById('st');
+o.value='Hello Anandhi,\n\n'+v('msg')+'\n\nTopic: '+v('tp')+'\n'+v('nm');o.hidden=false;
+const fail=()=>{o.select();s.textContent='Select the text below and copy it.'};
+try{navigator.clipboard.writeText(o.value).then(()=>s.textContent='Copied. Now paste it into a LinkedIn message.',fail)}catch(x){fail()}});
+</script>
+</body>
+</html>
